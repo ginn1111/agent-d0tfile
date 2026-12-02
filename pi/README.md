@@ -4,6 +4,6 @@
 `http://localhost:20128/v1`. Its 88 model IDs and limits come from the saved
 `models-catalog.json` response.
 
-Replace the `redact` API key placeholder before using the provider. Pi reads
-`~/.pi/agent/models.json`; copy this file there after setting the key. Then
-select a model such as `local/coding` or `local/cx/gpt-6.1-sol` in Pi.
+`apiKey` is a Pi `!command` that reads `GIN_API_KEY` from `~/.hermes/.env`
+(the same key Hermes uses for this gateway), so no secret lives in this repo.
+`~/.pi/agent/models.json` is a symlink to this file. Select a model such as `local/coding` or `local/cx/gpt-6.1-sol` in Pi.
