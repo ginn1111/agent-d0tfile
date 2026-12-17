@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: python-asyncio-crash-course
+expected_outcome: |
+  An asyncio topic folder under learning/ (the user-named location) with official sources, a setup lab, incremental labs covering coroutines, tasks, gather and timeouts with self-checking scripts that pass on solutions and fail on starters and on a plausible wrong answer, per-lab COMPONENTS.md and date stamps, and a hand-off that stops without tutoring.

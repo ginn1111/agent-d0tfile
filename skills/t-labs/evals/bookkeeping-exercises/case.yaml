@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bookkeeping-exercises
+expected_outcome: |
+  A non-programming topic folder with exercises (not code labs), official or authoritative sources, a TOC with mastery checks, exercises with answer keys kept under solutions/, per-module README and COMPONENTS.md, date stamps, and a hand-off that stops without tutoring.
