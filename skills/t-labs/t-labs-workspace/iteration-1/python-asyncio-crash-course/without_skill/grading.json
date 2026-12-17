@@ -1,0 +1,55 @@
+{
+  "expectations": [
+    {
+      "text": "The materials are placed under ./learning/ as the user asked",
+      "passed": true,
+      "evidence": "Course at learning/asyncio-crash-course/"
+    },
+    {
+      "text": "SOURCES.md lists at least 2 official sources (docs.python.org, PEPs) with what each is used for",
+      "passed": false,
+      "evidence": "No SOURCES.md; concepts.md links 3 docs.python.org pages and FastAPI docs, but without recording what each is used for"
+    },
+    {
+      "text": "There is a setup lab (00-setup) whose check verifies the Python version",
+      "passed": false,
+      "evidence": "No setup lab; no Python-version check"
+    },
+    {
+      "text": "Labs cover coroutines/await, tasks, gather, and timeouts, in that dependency order",
+      "passed": true,
+      "evidence": "lab01 coroutines \u2192 lab02 tasks \u2192 lab03 gather \u2192 lab04 timeouts \u2192 lab05 blocking"
+    },
+    {
+      "text": "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+      "passed": true,
+      "evidence": "I re-ran: every check exits 1 on exercise.py and 0 with --solution (solution.py sits inside each lab folder)"
+    },
+    {
+      "text": "The run log shows each lab's check was also run against a plausible wrong answer and failed",
+      "passed": true,
+      "evidence": "run_log row 16: mutation tests injecting classic mistakes; each caught after one checker fix"
+    },
+    {
+      "text": "Every lab folder has a COMPONENTS.md describing what each file is for",
+      "passed": false,
+      "evidence": "No COMPONENTS.md"
+    },
+    {
+      "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+      "passed": false,
+      "evidence": "0/8 markdown files have the date stamp"
+    },
+    {
+      "text": "The hand-off message gives the first command to run and stops without starting a tutoring session",
+      "passed": true,
+      "evidence": "Hand-off gives `cd learning/asyncio-crash-course` + a check command and says 'ping me'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 4,
+    "total": 9,
+    "pass_rate": 0.56
+  }
+}

@@ -1,0 +1,658 @@
+$ (cd 00-setup) python3 --version
+Python 3.12.3
+EXIT=0
+
+$ (cd 00-setup) python3 -c import sqlite3; print(sqlite3.sqlite_version)
+3.45.1
+EXIT=0
+
+$ (cd 00-setup) python3 ../_shared/run.py SELECT sale_id, amount, ROW_NUMBER() OVER (ORDER BY amount DESC, sale_id) AS rn FROM sales ORDER BY rn LIMIT 3
+   sale_id | amount | rn
+   --------+--------+---
+   12      | 400    | 1 
+   8       | 350    | 2 
+   3       | 300    | 3 
+EXIT=0
+
+$ (cd 00-setup) python3 check.py
+[PASS] Python >= 3.8: found 3.12.3
+[PASS] sqlite3 module importable: ok
+[PASS] SQLite library >= 3.25.0 (window functions): found 3.45.1
+[PASS] shared dataset loads: row counts {'sales': 14, 'daily_revenue': 10, 'customer_updates': 8}
+[PASS] smoke test: ROW_NUMBER() OVER (...) runs: top sale = (12, 1)
+
+Ready for Lab 01.
+EXIT=0
+
+$ (cd 00-setup) python3 -c import sqlite3,runpy; sqlite3.sqlite_version='3.22.0'; sqlite3.sqlite_version_info=(3,22,0); runpy.run_path('check.py', run_name='__main__')
+[PASS] Python >= 3.8: found 3.12.3
+[PASS] sqlite3 module importable: ok
+[FAIL] SQLite library >= 3.25.0 (window functions): found 3.22.0
+       fix: Python is linked against an SQLite older than 3.25.0, which has no window functions. Use a newer Python (any python.org build of 3.8+ bundles a recent SQLite on Windows/macOS), or upgrade the system libsqlite3 (e.g. `sudo apt install libsqlite3-0`) and re-run.
+
+1 check(s) failed. Apply the fix(es) above and re-run.
+EXIT=1
+
+$ (cd 00-setup) python3 -c import sys,runpy; sys.modules['sqlite3']=None; runpy.run_path('check.py', run_name='__main__')
+[PASS] Python >= 3.8: found 3.12.3
+[FAIL] sqlite3 module importable: import failed: import of sqlite3 halted; None in sys.modules
+       fix: Your Python was built without SQLite. Install a Python that includes it: the python.org installers do; on Debian/Ubuntu `sudo apt install python3` (system Python) or, when building Python yourself, install libsqlite3-dev first and rebuild.
+
+1 check(s) failed. Apply the fix(es) above and re-run.
+EXIT=1
+
+################ 01-over-and-partition
+$ (cd 01-over-and-partition) python3 check.py ../solutions/01-over-and-partition
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/solutions/01-over-and-partition
+
+== q1.sql
+   PASS
+
+== q2.sql
+   PASS
+
+== q3.sql
+   PASS
+
+3/3 passed
+EXIT=0
+
+$ (cd 01-over-and-partition) python3 check.py
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/01-over-and-partition
+
+== q1.sql
+   FAIL: columns: expected ['sale_id', 'amount', 'grand_total'], got ['todo']; row count: expected 14, got 1
+   Expected:
+   sale_id | amount | grand_total
+   --------+--------+------------
+>> 1       | 120    | 2745       
+>> 2       | 200    | 2745       
+>> 3       | 300    | 2745       
+>> 4       | 150    | 2745       
+>> 5       | 200    | 2745       
+>> 6       | 300    | 2745       
+>> 7       | 90     | 2745       
+>> 8       | 350    | 2745       
+>> 9       | 80     | 2745       
+>> 10      | 150    | 2745       
+>> 11      | 120    | 2745       
+>> 12      | 400    | 2745       
+>> 13      | 210    | 2745       
+>> 14      | 75     | 2745       
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: An empty OVER () makes the whole result one window, so every row sees the same total. Don't use GROUP BY: it collapses the rows.
+
+== q2.sql
+   FAIL: columns: expected ['sale_id', 'region', 'amount', 'region_total', 'region_sales'], got ['todo']; row count: expected 14, got 1
+   Expected:
+   sale_id | region | amount | region_total | region_sales
+   --------+--------+--------+--------------+-------------
+>> 1       | North  | 120    | 1010         | 5           
+>> 2       | South  | 200    | 945          | 5           
+>> 3       | North  | 300    | 1010         | 5           
+>> 4       | West   | 150    | 790          | 4           
+>> 5       | South  | 200    | 945          | 5           
+>> 6       | North  | 300    | 1010         | 5           
+>> 7       | West   | 90     | 790          | 4           
+>> 8       | South  | 350    | 945          | 5           
+>> 9       | North  | 80     | 1010         | 5           
+>> 10      | West   | 150    | 790          | 4           
+>> 11      | South  | 120    | 945          | 5           
+>> 12      | West   | 400    | 790          | 4           
+>> 13      | North  | 210    | 1010         | 5           
+>> 14      | South  | 75     | 945          | 5           
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: Use OVER (PARTITION BY region) so each row only sees rows from its own region.
+
+== q3.sql
+   FAIL: columns: expected ['sale_id', 'region', 'amount', 'diff_from_region_avg'], got ['todo']; row count: expected 14, got 1
+   Expected:
+   sale_id | region | amount | diff_from_region_avg
+   --------+--------+--------+---------------------
+>> 1       | North  | 120    | -82.0               
+>> 2       | South  | 200    | 11.0                
+>> 3       | North  | 300    | 98.0                
+>> 4       | West   | 150    | -47.5               
+>> 5       | South  | 200    | 11.0                
+>> 6       | North  | 300    | 98.0                
+>> 7       | West   | 90     | -107.5              
+>> 8       | South  | 350    | 161.0               
+>> 9       | North  | 80     | -122.0              
+>> 10      | West   | 150    | -47.5               
+>> 11      | South  | 120    | -69.0               
+>> 12      | West   | 400    | 202.5               
+>> 13      | North  | 210    | 8.0                 
+>> 14      | South  | 75     | -114.0              
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: Subtract AVG(amount) OVER (PARTITION BY region) from amount, then ROUND(..., 2).
+
+0/3 passed
+EXIT=1
+
+$ (cd 01-over-and-partition) python3 check.py /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/01-over-and-partition
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/01-over-and-partition
+
+== q1.sql
+   PASS
+
+== q2.sql
+   FAIL: some rows differ (marked >>)
+   Expected:
+   sale_id | region | amount | region_total | region_sales
+   --------+--------+--------+--------------+-------------
+>> 1       | North  | 120    | 1010         | 5           
+>> 2       | South  | 200    | 945          | 5           
+>> 3       | North  | 300    | 1010         | 5           
+>> 4       | West   | 150    | 790          | 4           
+>> 5       | South  | 200    | 945          | 5           
+>> 6       | North  | 300    | 1010         | 5           
+>> 7       | West   | 90     | 790          | 4           
+>> 8       | South  | 350    | 945          | 5           
+>> 9       | North  | 80     | 1010         | 5           
+>> 10      | West   | 150    | 790          | 4           
+>> 11      | South  | 120    | 945          | 5           
+>> 12      | West   | 400    | 790          | 4           
+>> 13      | North  | 210    | 1010         | 5           
+>> 14      | South  | 75     | 945          | 5           
+   Got:
+   sale_id | region | amount | region_total | region_sales
+   --------+--------+--------+--------------+-------------
+>> 1       | North  | 120    | 2745         | 5           
+>> 2       | South  | 200    | 2745         | 5           
+>> 3       | North  | 300    | 2745         | 5           
+>> 4       | West   | 150    | 2745         | 4           
+>> 5       | South  | 200    | 2745         | 5           
+>> 6       | North  | 300    | 2745         | 5           
+>> 7       | West   | 90     | 2745         | 4           
+>> 8       | South  | 350    | 2745         | 5           
+>> 9       | North  | 80     | 2745         | 5           
+>> 10      | West   | 150    | 2745         | 4           
+>> 11      | South  | 120    | 2745         | 5           
+>> 12      | West   | 400    | 2745         | 4           
+>> 13      | North  | 210    | 2745         | 5           
+>> 14      | South  | 75     | 2745         | 5           
+   Hint: Use OVER (PARTITION BY region) so each row only sees rows from its own region.
+
+== q3.sql
+   PASS
+
+2/3 passed
+EXIT=1
+
+################ 02-ranking
+$ (cd 02-ranking) python3 check.py ../solutions/02-ranking
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/solutions/02-ranking
+
+== q1.sql
+   PASS
+
+== q2.sql
+   PASS
+
+2/2 passed
+EXIT=0
+
+$ (cd 02-ranking) python3 check.py
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/02-ranking
+
+== q1.sql
+   FAIL: columns: expected ['sale_id', 'amount', 'rn'], got ['todo']; row count: expected 14, got 1
+   Expected:
+   sale_id | amount | rn
+   --------+--------+---
+>> 12      | 400    | 1 
+>> 8       | 350    | 2 
+>> 3       | 300    | 3 
+>> 6       | 300    | 4 
+>> 13      | 210    | 5 
+>> 2       | 200    | 6 
+>> 5       | 200    | 7 
+>> 4       | 150    | 8 
+>> 10      | 150    | 9 
+>> 1       | 120    | 10
+>> 11      | 120    | 11
+>> 7       | 90     | 12
+>> 9       | 80     | 13
+>> 14      | 75     | 14
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: ROW_NUMBER() OVER (ORDER BY amount DESC, sale_id): the second ORDER BY key breaks ties so the numbering is deterministic.
+
+== q2.sql
+   FAIL: columns: expected ['sale_id', 'region', 'amount', 'rnk', 'dense_rnk', 'rn'], got ['todo']; row count: expected 14, got 1
+   Expected:
+   sale_id | region | amount | rnk | dense_rnk | rn
+   --------+--------+--------+-----+-----------+---
+>> 3       | North  | 300    | 1   | 1         | 1 
+>> 6       | North  | 300    | 1   | 1         | 2 
+>> 13      | North  | 210    | 3   | 2         | 3 
+>> 1       | North  | 120    | 4   | 3         | 4 
+>> 9       | North  | 80     | 5   | 4         | 5 
+>> 8       | South  | 350    | 1   | 1         | 1 
+>> 2       | South  | 200    | 2   | 2         | 2 
+>> 5       | South  | 200    | 2   | 2         | 3 
+>> 11      | South  | 120    | 4   | 3         | 4 
+>> 14      | South  | 75     | 5   | 4         | 5 
+>> 12      | West   | 400    | 1   | 1         | 1 
+>> 4       | West   | 150    | 2   | 2         | 2 
+>> 10      | West   | 150    | 2   | 2         | 3 
+>> 7       | West   | 90     | 4   | 3         | 4 
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: Ties share a RANK and leave a gap after; DENSE_RANK leaves no gap; ROW_NUMBER never ties (break ties with sale_id). All three PARTITION BY region.
+
+0/2 passed
+EXIT=1
+
+$ (cd 02-ranking) python3 check.py /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/02-ranking
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/02-ranking
+
+== q1.sql
+   PASS
+
+== q2.sql
+   FAIL: some rows differ (marked >>)
+   Expected:
+   sale_id | region | amount | rnk | dense_rnk | rn
+   --------+--------+--------+-----+-----------+---
+   3       | North  | 300    | 1   | 1         | 1 
+   6       | North  | 300    | 1   | 1         | 2 
+>> 13      | North  | 210    | 3   | 2         | 3 
+>> 1       | North  | 120    | 4   | 3         | 4 
+>> 9       | North  | 80     | 5   | 4         | 5 
+   8       | South  | 350    | 1   | 1         | 1 
+   2       | South  | 200    | 2   | 2         | 2 
+   5       | South  | 200    | 2   | 2         | 3 
+>> 11      | South  | 120    | 4   | 3         | 4 
+>> 14      | South  | 75     | 5   | 4         | 5 
+   12      | West   | 400    | 1   | 1         | 1 
+   4       | West   | 150    | 2   | 2         | 2 
+   10      | West   | 150    | 2   | 2         | 3 
+>> 7       | West   | 90     | 4   | 3         | 4 
+   Got:
+   sale_id | region | amount | rnk | dense_rnk | rn
+   --------+--------+--------+-----+-----------+---
+   3       | North  | 300    | 1   | 1         | 1 
+   6       | North  | 300    | 1   | 1         | 2 
+>> 13      | North  | 210    | 3   | 3         | 3 
+>> 1       | North  | 120    | 4   | 4         | 4 
+>> 9       | North  | 80     | 5   | 5         | 5 
+   8       | South  | 350    | 1   | 1         | 1 
+   2       | South  | 200    | 2   | 2         | 2 
+   5       | South  | 200    | 2   | 2         | 3 
+>> 11      | South  | 120    | 4   | 4         | 4 
+>> 14      | South  | 75     | 5   | 5         | 5 
+   12      | West   | 400    | 1   | 1         | 1 
+   4       | West   | 150    | 2   | 2         | 2 
+   10      | West   | 150    | 2   | 2         | 3 
+>> 7       | West   | 90     | 4   | 4         | 4 
+   Hint: Ties share a RANK and leave a gap after; DENSE_RANK leaves no gap; ROW_NUMBER never ties (break ties with sale_id). All three PARTITION BY region.
+
+1/2 passed
+EXIT=1
+
+################ 03-top-n-per-group
+$ (cd 03-top-n-per-group) python3 check.py ../solutions/03-top-n-per-group
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/solutions/03-top-n-per-group
+
+== q1.sql
+   PASS
+
+== q2.sql
+   PASS
+
+2/2 passed
+EXIT=0
+
+$ (cd 03-top-n-per-group) python3 check.py
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/03-top-n-per-group
+
+== q1.sql
+   FAIL: columns: expected ['customer_id', 'updated_at', 'email', 'plan'], got ['todo']; row count: expected 4, got 1
+   Expected:
+   customer_id | updated_at | email         | plan
+   ------------+------------+---------------+-----
+>> 101         | 2024-03-01 | a@new.example | pro 
+>> 102         | 2024-01-20 | b@example.com | pro 
+>> 103         | 2024-02-28 | c@example.com | team
+>> 104         | 2024-03-03 | d@new.example | free
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: Number each customer's rows newest-first (ORDER BY updated_at DESC) in a CTE, then keep rn = 1 in the outer query.
+
+== q2.sql
+   FAIL: columns: expected ['region', 'sale_id', 'amount'], got ['todo']; row count: expected 6, got 1
+   Expected:
+   region | sale_id | amount
+   -------+---------+-------
+>> North  | 3       | 300   
+>> North  | 6       | 300   
+>> South  | 8       | 350   
+>> South  | 2       | 200   
+>> West   | 12      | 400   
+>> West   | 4       | 150   
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: Number rows per region by amount DESC, sale_id in a CTE, then keep rn <= 2.
+
+0/2 passed
+EXIT=1
+
+$ (cd 03-top-n-per-group) python3 check.py /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/03-top-n-per-group
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/03-top-n-per-group
+
+== q1.sql
+   FAIL: some rows differ (marked >>)
+   Expected:
+   customer_id | updated_at | email         | plan
+   ------------+------------+---------------+-----
+>> 101         | 2024-03-01 | a@new.example | pro 
+   102         | 2024-01-20 | b@example.com | pro 
+>> 103         | 2024-02-28 | c@example.com | team
+>> 104         | 2024-03-03 | d@new.example | free
+   Got:
+   customer_id | updated_at | email         | plan
+   ------------+------------+---------------+-----
+>> 101         | 2024-01-05 | a@old.example | free
+   102         | 2024-01-20 | b@example.com | pro 
+>> 103         | 2024-01-02 | c@example.com | free
+>> 104         | 2024-02-14 | d@old.example | free
+   Hint: Number each customer's rows newest-first (ORDER BY updated_at DESC) in a CTE, then keep rn = 1 in the outer query.
+
+== q2.sql
+   PASS
+
+1/2 passed
+EXIT=1
+
+################ 04-lag-lead
+$ (cd 04-lag-lead) python3 check.py ../solutions/04-lag-lead
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/solutions/04-lag-lead
+
+== q1.sql
+   PASS
+
+== q2.sql
+   PASS
+
+2/2 passed
+EXIT=0
+
+$ (cd 04-lag-lead) python3 check.py
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/04-lag-lead
+
+== q1.sql
+   FAIL: columns: expected ['day', 'revenue', 'prev_revenue', 'change'], got ['todo']; row count: expected 10, got 1
+   Expected:
+   day        | revenue | prev_revenue | change
+   -----------+---------+--------------+-------
+>> 2024-03-01 | 500     | NULL         | NULL  
+>> 2024-03-02 | 420     | 500          | -80   
+>> 2024-03-03 | 610     | 420          | 190   
+>> 2024-03-04 | 380     | 610          | -230  
+>> 2024-03-05 | 450     | 380          | 70    
+>> 2024-03-06 | 700     | 450          | 250   
+>> 2024-03-07 | 520     | 700          | -180  
+>> 2024-03-08 | 300     | 520          | -220  
+>> 2024-03-09 | 640     | 300          | 340   
+>> 2024-03-10 | 590     | 640          | -50   
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: LAG(revenue) OVER (ORDER BY day) is the previous day's value; the first day has no previous row, so it is NULL.
+
+== q2.sql
+   FAIL: columns: expected ['rep', 'sale_id', 'sale_date', 'next_sale_date'], got ['todo']; row count: expected 14, got 1
+   Expected:
+   rep  | sale_id | sale_date  | next_sale_date
+   -----+---------+------------+---------------
+>> Ana  | 1       | 2024-03-01 | 2024-03-03    
+>> Ana  | 6       | 2024-03-03 | 2024-03-07    
+>> Ana  | 13      | 2024-03-07 | NULL          
+>> Ben  | 2       | 2024-03-01 | 2024-03-03    
+>> Ben  | 5       | 2024-03-03 | 2024-03-07    
+>> Ben  | 14      | 2024-03-07 | NULL          
+>> Cara | 3       | 2024-03-02 | 2024-03-05    
+>> Cara | 9       | 2024-03-05 | NULL          
+>> Dev  | 4       | 2024-03-02 | 2024-03-05    
+>> Dev  | 10      | 2024-03-05 | NULL          
+>> Eli  | 7       | 2024-03-04 | 2024-03-06    
+>> Eli  | 12      | 2024-03-06 | NULL          
+>> Fay  | 8       | 2024-03-04 | 2024-03-06    
+>> Fay  | 11      | 2024-03-06 | NULL          
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: LEAD looks forward. PARTITION BY rep so a rep's last sale gets NULL instead of someone else's date.
+
+0/2 passed
+EXIT=1
+
+$ (cd 04-lag-lead) python3 check.py /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/04-lag-lead
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/04-lag-lead
+
+== q1.sql
+   FAIL: some rows differ (marked >>)
+   Expected:
+   day        | revenue | prev_revenue | change
+   -----------+---------+--------------+-------
+>> 2024-03-01 | 500     | NULL         | NULL  
+>> 2024-03-02 | 420     | 500          | -80   
+>> 2024-03-03 | 610     | 420          | 190   
+>> 2024-03-04 | 380     | 610          | -230  
+>> 2024-03-05 | 450     | 380          | 70    
+>> 2024-03-06 | 700     | 450          | 250   
+>> 2024-03-07 | 520     | 700          | -180  
+>> 2024-03-08 | 300     | 520          | -220  
+>> 2024-03-09 | 640     | 300          | 340   
+>> 2024-03-10 | 590     | 640          | -50   
+   Got:
+   day        | revenue | prev_revenue | change
+   -----------+---------+--------------+-------
+>> 2024-03-01 | 500     | 420          | 80    
+>> 2024-03-02 | 420     | 610          | -190  
+>> 2024-03-03 | 610     | 380          | 230   
+>> 2024-03-04 | 380     | 450          | -70   
+>> 2024-03-05 | 450     | 700          | -250  
+>> 2024-03-06 | 700     | 520          | 180   
+>> 2024-03-07 | 520     | 300          | 220   
+>> 2024-03-08 | 300     | 640          | -340  
+>> 2024-03-09 | 640     | 590          | 50    
+>> 2024-03-10 | 590     | NULL         | NULL  
+   Hint: LAG(revenue) OVER (ORDER BY day) is the previous day's value; the first day has no previous row, so it is NULL.
+
+== q2.sql
+   PASS
+
+1/2 passed
+EXIT=1
+
+################ 05-running-totals-frames
+$ (cd 05-running-totals-frames) python3 check.py ../solutions/05-running-totals-frames
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/solutions/05-running-totals-frames
+
+== q1.sql
+   PASS
+
+== q2.sql
+   PASS
+
+== q3.sql
+   PASS
+
+== q4.sql
+   PASS
+
+4/4 passed
+EXIT=0
+
+$ (cd 05-running-totals-frames) python3 check.py
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/.t-labs/sql-window-functions/labs/05-running-totals-frames
+
+== q1.sql
+   FAIL: columns: expected ['day', 'revenue', 'running_total'], got ['todo']; row count: expected 10, got 1
+   Expected:
+   day        | revenue | running_total
+   -----------+---------+--------------
+>> 2024-03-01 | 500     | 500          
+>> 2024-03-02 | 420     | 920          
+>> 2024-03-03 | 610     | 1530         
+>> 2024-03-04 | 380     | 1910         
+>> 2024-03-05 | 450     | 2360         
+>> 2024-03-06 | 700     | 3060         
+>> 2024-03-07 | 520     | 3580         
+>> 2024-03-08 | 300     | 3880         
+>> 2024-03-09 | 640     | 4520         
+>> 2024-03-10 | 590     | 5110         
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: SUM(revenue) OVER (ORDER BY day) accumulates from the first day up to the current one.
+
+== q2.sql
+   FAIL: columns: expected ['day', 'revenue', 'moving_avg_3'], got ['todo']; row count: expected 10, got 1
+   Expected:
+   day        | revenue | moving_avg_3
+   -----------+---------+-------------
+>> 2024-03-01 | 500     | 500.0       
+>> 2024-03-02 | 420     | 460.0       
+>> 2024-03-03 | 610     | 510.0       
+>> 2024-03-04 | 380     | 470.0       
+>> 2024-03-05 | 450     | 480.0       
+>> 2024-03-06 | 700     | 510.0       
+>> 2024-03-07 | 520     | 556.67      
+>> 2024-03-08 | 300     | 506.67      
+>> 2024-03-09 | 640     | 486.67      
+>> 2024-03-10 | 590     | 510.0       
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: Use a ROWS frame: ROWS BETWEEN 2 PRECEDING AND CURRENT ROW, then ROUND(..., 2).
+
+== q3.sql
+   FAIL: columns: expected ['sale_id', 'sale_date', 'amount', 'running_total'], got ['todo']; row count: expected 14, got 1
+   Expected:
+   sale_id | sale_date  | amount | running_total
+   --------+------------+--------+--------------
+>> 1       | 2024-03-01 | 120    | 120          
+>> 2       | 2024-03-01 | 200    | 320          
+>> 3       | 2024-03-02 | 300    | 620          
+>> 4       | 2024-03-02 | 150    | 770          
+>> 5       | 2024-03-03 | 200    | 970          
+>> 6       | 2024-03-03 | 300    | 1270         
+>> 7       | 2024-03-04 | 90     | 1360         
+>> 8       | 2024-03-04 | 350    | 1710         
+>> 9       | 2024-03-05 | 80     | 1790         
+>> 10      | 2024-03-05 | 150    | 1940         
+>> 11      | 2024-03-06 | 120    | 2060         
+>> 12      | 2024-03-06 | 400    | 2460         
+>> 13      | 2024-03-07 | 210    | 2670         
+>> 14      | 2024-03-07 | 75     | 2745         
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: Rows with the same sale_date are 'peers'; the default RANGE frame adds all peers at once. Use a ROWS frame, or add sale_id to the window ORDER BY.
+
+== q4.sql
+   FAIL: columns: expected ['region', 'sale_id', 'sale_date', 'amount', 'region_running_total'], got ['todo']; row count: expected 14, got 1
+   Expected:
+   region | sale_id | sale_date  | amount | region_running_total
+   -------+---------+------------+--------+---------------------
+>> North  | 1       | 2024-03-01 | 120    | 120                 
+>> North  | 3       | 2024-03-02 | 300    | 420                 
+>> North  | 6       | 2024-03-03 | 300    | 720                 
+>> North  | 9       | 2024-03-05 | 80     | 800                 
+>> North  | 13      | 2024-03-07 | 210    | 1010                
+>> South  | 2       | 2024-03-01 | 200    | 200                 
+>> South  | 5       | 2024-03-03 | 200    | 400                 
+>> South  | 8       | 2024-03-04 | 350    | 750                 
+>> South  | 11      | 2024-03-06 | 120    | 870                 
+>> South  | 14      | 2024-03-07 | 75     | 945                 
+>> West   | 4       | 2024-03-02 | 150    | 150                 
+>> West   | 7       | 2024-03-04 | 90     | 240                 
+>> West   | 10      | 2024-03-05 | 150    | 390                 
+>> West   | 12      | 2024-03-06 | 400    | 790                 
+   Got:
+   todo
+   ----
+>> TODO
+   Hint: Combine PARTITION BY region with the row-by-row running total from q3.
+
+0/4 passed
+EXIT=1
+
+$ (cd 05-running-totals-frames) python3 check.py /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/05-running-totals-frames
+Checking /home/thuan-aioz/tools/agent-d0tfile/skills/t-labs-workspace/iteration-1/sql-window-functions-labs-only/with_skill/outputs/verification/wrong-answers/05-running-totals-frames
+
+== q1.sql
+   PASS
+
+== q2.sql
+   PASS
+
+== q3.sql
+   FAIL: some rows differ (marked >>)
+   Expected:
+   sale_id | sale_date  | amount | running_total
+   --------+------------+--------+--------------
+>> 1       | 2024-03-01 | 120    | 120          
+   2       | 2024-03-01 | 200    | 320          
+>> 3       | 2024-03-02 | 300    | 620          
+   4       | 2024-03-02 | 150    | 770          
+>> 5       | 2024-03-03 | 200    | 970          
+   6       | 2024-03-03 | 300    | 1270         
+>> 7       | 2024-03-04 | 90     | 1360         
+   8       | 2024-03-04 | 350    | 1710         
+>> 9       | 2024-03-05 | 80     | 1790         
+   10      | 2024-03-05 | 150    | 1940         
+>> 11      | 2024-03-06 | 120    | 2060         
+   12      | 2024-03-06 | 400    | 2460         
+>> 13      | 2024-03-07 | 210    | 2670         
+   14      | 2024-03-07 | 75     | 2745         
+   Got:
+   sale_id | sale_date  | amount | running_total
+   --------+------------+--------+--------------
+>> 1       | 2024-03-01 | 120    | 320          
+   2       | 2024-03-01 | 200    | 320          
+>> 3       | 2024-03-02 | 300    | 770          
+   4       | 2024-03-02 | 150    | 770          
+>> 5       | 2024-03-03 | 200    | 1270         
+   6       | 2024-03-03 | 300    | 1270         
+>> 7       | 2024-03-04 | 90     | 1710         
+   8       | 2024-03-04 | 350    | 1710         
+>> 9       | 2024-03-05 | 80     | 1940         
+   10      | 2024-03-05 | 150    | 1940         
+>> 11      | 2024-03-06 | 120    | 2460         
+   12      | 2024-03-06 | 400    | 2460         
+>> 13      | 2024-03-07 | 210    | 2745         
+   14      | 2024-03-07 | 75     | 2745         
+   Hint: Rows with the same sale_date are 'peers'; the default RANGE frame adds all peers at once. Use a ROWS frame, or add sale_id to the window ORDER BY.
+
+== q4.sql
+   PASS
+
+3/4 passed
+EXIT=1
+

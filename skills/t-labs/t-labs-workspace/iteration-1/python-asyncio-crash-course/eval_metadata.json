@@ -1,0 +1,15 @@
+{
+  "eval_name": "python-asyncio-crash-course",
+  "prompt": "get me up to speed on python asyncio. I write sync Flask code all day and our new service is FastAPI, so I need the fundamentals: coroutines, tasks, gather, timeouts. Make a crash course with labs I can run. Put it under ./learning/ please. Materials only, I'll ping you when I want to go through it.",
+  "assertions": [
+    "The materials are placed under ./learning/ as the user asked",
+    "SOURCES.md lists at least 2 official sources (docs.python.org, PEPs) with what each is used for",
+    "There is a setup lab (00-setup) whose check verifies the Python version",
+    "Labs cover coroutines/await, tasks, gather, and timeouts, in that dependency order",
+    "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+    "The run log shows each lab's check was also run against a plausible wrong answer and failed",
+    "Every lab folder has a COMPONENTS.md describing what each file is for",
+    "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+    "The hand-off message gives the first command to run and stops without starting a tutoring session"
+  ]
+}

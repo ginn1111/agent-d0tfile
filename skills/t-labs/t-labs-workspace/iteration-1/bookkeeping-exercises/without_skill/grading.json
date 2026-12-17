@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "The materials are paper exercises with answer keys, not code labs with check scripts",
+      "passed": true,
+      "evidence": "exercises.md has paper exercises; answer-key.md has worked answers"
+    },
+    {
+      "text": "SOURCES.md lists at least 2 authoritative sources (standards bodies, government or professional-body guidance) with what each is used for",
+      "passed": false,
+      "evidence": "No SOURCES.md; written from general knowledge, no sources cited"
+    },
+    {
+      "text": "The topic README has a TOC where every module states an objective and a mastery check",
+      "passed": false,
+      "evidence": "study-plan.md has sessions with occasional 'Check yourself' prompts but no per-module objective + mastery check"
+    },
+    {
+      "text": "Answer keys live under a separate solutions/ folder, not next to the exercises",
+      "passed": false,
+      "evidence": "answer-key.md sits at the top level next to exercises.md, not in a solutions/ folder"
+    },
+    {
+      "text": "Covers debits and credits, journal entries and the trial balance, in an order where each builds on the previous",
+      "passed": true,
+      "evidence": "Sessions go equation \u2192 debits/credits \u2192 journal \u2192 T-accounts/ledger \u2192 trial balance \u2192 capstone"
+    },
+    {
+      "text": "Every exercise module folder has a COMPONENTS.md describing what each file is for",
+      "passed": false,
+      "evidence": "No COMPONENTS.md (flat files, no module folders)"
+    },
+    {
+      "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+      "passed": false,
+      "evidence": "0/4 markdown files have the date stamp"
+    },
+    {
+      "text": "The hand-off message stops without starting a tutoring session",
+      "passed": true,
+      "evidence": "Hand-off describes files and stops; no tutoring started"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 5,
+    "total": 8,
+    "pass_rate": 0.38
+  }
+}

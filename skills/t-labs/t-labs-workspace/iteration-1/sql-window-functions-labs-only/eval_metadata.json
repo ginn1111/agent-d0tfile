@@ -1,0 +1,15 @@
+{
+  "eval_name": "sql-window-functions-labs-only",
+  "prompt": "i keep seeing ROW_NUMBER() OVER (PARTITION BY ...) in our analytics queries and i have no idea what's going on. can you make me some hands-on labs for SQL window functions? just the materials for now, i'll work through them on my own this weekend. we use sqlite locally (python's sqlite3 is fine).",
+  "assertions": [
+    "The topic folder has a README.md with a TOC where every module states an objective and a mastery check",
+    "SOURCES.md lists at least 2 official sources (vendor docs or specs, e.g. sqlite.org, postgresql.org) with what each is used for",
+    "There is a setup lab (00-setup) with an install/verify README and a check that runs in one command",
+    "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+    "Reference solutions and the answer key live under a separate solutions/ folder, not in the learner's lab folders",
+    "The labs teach ROW_NUMBER() with PARTITION BY, and no lab uses a window-function feature before an earlier lab teaches it",
+    "Every lab folder has a COMPONENTS.md describing what each file is for",
+    "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+    "The hand-off message gives the first command to run and stops without starting a tutoring session"
+  ]
+}
