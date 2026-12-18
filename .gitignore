@@ -16,3 +16,6 @@ __pycache__
 
 # Eval sandbox repos
 skills/*-workspace/**/outputs/repo/
+
+# Throwaway local scripts
+.scripting/
