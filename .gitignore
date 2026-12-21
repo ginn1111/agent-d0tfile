@@ -19,3 +19,16 @@ skills/*-workspace/**/outputs/repo/
 
 # Throwaway local scripts
 .scripting/
+
+# omp runtime state
+omp/agent/*.db
+omp/agent/*.db-shm
+omp/agent/*.db-wal
+omp/agent/*.lock
+omp/agent/blobs/
+omp/agent/cache/
+omp/agent/predict/
+omp/agent/sessions/
+omp/agent/terminal-sessions/
+omp/agent/codex-client-version.json
+omp/agent/last-changelog-version
