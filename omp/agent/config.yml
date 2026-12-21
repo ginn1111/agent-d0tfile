@@ -1,0 +1,20 @@
+modelRoles:
+  default: custom/orchestrator:high
+  slow: anthropic/claude-opus-5-5
+  plan: anthropic/claude-opus-5-5
+  task: anthropic/claude-sonnet-5-5
+  commit: openai-codex/gpt-6-luna
+  vision: openai-codex/gpt-6-luna
+retry:
+  fallbackChains:
+    task:
+      - openai-codex/gpt-6.2-sol
+symbolPreset: nerd
+composer:
+  shape: rule
+theme:
+  dark: titanium
+  light: light
+update:
+  auto: false
+setupVersion: 3
