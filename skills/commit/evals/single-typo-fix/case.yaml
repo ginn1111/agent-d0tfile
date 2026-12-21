@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: single-typo-fix
+expected_outcome: |
+  Exactly one commit with a docs-type prefix and a short subject describing the README typo fix, no AI attribution.
+context:
+  scaffold_script: place-files.sh

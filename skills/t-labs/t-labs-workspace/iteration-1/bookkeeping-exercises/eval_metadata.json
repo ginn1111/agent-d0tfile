@@ -1,0 +1,14 @@
+{
+  "eval_name": "bookkeeping-exercises",
+  "prompt": "I just started freelancing and my accountant keeps talking about debits, credits and the trial balance. Help me learn the basics of double-entry bookkeeping. Make me a short study plan with exercises I can do on paper. Just the materials, no tutoring session needed right now.",
+  "assertions": [
+    "The materials are paper exercises with answer keys, not code labs with check scripts",
+    "SOURCES.md lists at least 2 authoritative sources (standards bodies, government or professional-body guidance) with what each is used for",
+    "The topic README has a TOC where every module states an objective and a mastery check",
+    "Answer keys live under a separate solutions/ folder, not next to the exercises",
+    "Covers debits and credits, journal entries and the trial balance, in an order where each builds on the previous",
+    "Every exercise module folder has a COMPONENTS.md describing what each file is for",
+    "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+    "The hand-off message stops without starting a tutoring session"
+  ]
+}

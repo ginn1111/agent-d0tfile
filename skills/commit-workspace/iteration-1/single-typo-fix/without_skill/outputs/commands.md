@@ -1,0 +1,4 @@
+- `git status && git diff && git log --oneline -5`
+- `git add README.md`
+- `git commit -m "docs(readme): fix typo in description"`
+- `git log --oneline -3 && git status --short`

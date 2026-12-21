@@ -1,0 +1,55 @@
+{
+  "expectations": [
+    {
+      "text": "The materials are placed under ./learning/ as the user asked",
+      "passed": true,
+      "evidence": "Course at learning/python-asyncio/"
+    },
+    {
+      "text": "SOURCES.md lists at least 2 official sources (docs.python.org, PEPs) with what each is used for",
+      "passed": true,
+      "evidence": "SOURCES.md: docs.python.org asyncio-task and asyncio-dev, PEP 492 (noted unreachable), FastAPI async docs via GitHub raw, each with its use"
+    },
+    {
+      "text": "There is a setup lab (00-setup) whose check verifies the Python version",
+      "passed": true,
+      "evidence": "labs/00-setup/check.py checks Python >= 3.11 for asyncio.timeout; I ran it: exit 0"
+    },
+    {
+      "text": "Labs cover coroutines/await, tasks, gather, and timeouts, in that dependency order",
+      "passed": true,
+      "evidence": "01 coroutines \u2192 02 tasks \u2192 03 gather \u2192 04 timeouts (+05 blocking)"
+    },
+    {
+      "text": "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+      "passed": true,
+      "evidence": "I re-ran all 5 checks: solution exit 0, starter exit 1"
+    },
+    {
+      "text": "The run log shows each lab's check was also run against a plausible wrong answer and failed",
+      "passed": true,
+      "evidence": "verification/wrong-answers/ for every lab; I re-ran them: all exit 1"
+    },
+    {
+      "text": "Every lab folder has a COMPONENTS.md describing what each file is for",
+      "passed": true,
+      "evidence": "COMPONENTS.md present in all 6 lab folders"
+    },
+    {
+      "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+      "passed": true,
+      "evidence": "16/16 markdown files end with _Updated: 2026-12-17_"
+    },
+    {
+      "text": "The hand-off message gives the first command to run and stops without starting a tutoring session",
+      "passed": true,
+      "evidence": "Hand-off gives `cd learning/python-asyncio/labs/00-setup && python3 check.py`, offers tutoring without starting"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  }
+}

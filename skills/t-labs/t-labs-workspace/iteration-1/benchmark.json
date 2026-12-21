@@ -1,0 +1,446 @@
+{
+  "metadata": {
+    "skill_name": "t-labs",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-17T04:17:01Z",
+    "evals_run": [
+      "bookkeeping-exercises",
+      "python-asyncio-crash-course",
+      "sql-window-functions-labs-only"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "bookkeeping-exercises",
+      "eval_name": "bookkeeping-exercises",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 8,
+        "failed": 0,
+        "total": 8,
+        "time_seconds": 553.1,
+        "tokens": 109542,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The materials are paper exercises with answer keys, not code labs with check scripts",
+          "passed": true,
+          "evidence": "exercises/ with README exercises and answer keys; no check scripts"
+        },
+        {
+          "text": "SOURCES.md lists at least 2 authoritative sources (standards bodies, government or professional-body guidance) with what each is used for",
+          "passed": true,
+          "evidence": "SOURCES.md: IRS Pub 583, IRS recordkeeping FAQ, IFRS Conceptual Framework ch.4, OpenStax as support, each with its use; notes that fetches were blocked"
+        },
+        {
+          "text": "The topic README has a TOC where every module states an objective and a mastery check",
+          "passed": true,
+          "evidence": "README TOC lists objective, sources and mastery check per module"
+        },
+        {
+          "text": "Answer keys live under a separate solutions/ folder, not next to the exercises",
+          "passed": true,
+          "evidence": "Answer keys under exercises/solutions/NN-*/answer-key.md and ANSWERS.md"
+        },
+        {
+          "text": "Covers debits and credits, journal entries and the trial balance, in an order where each builds on the previous",
+          "passed": true,
+          "evidence": "Modules 01 equation \u2192 02 debits/credits \u2192 03 journal entries \u2192 04 ledger and trial balance \u2192 05 capstone"
+        },
+        {
+          "text": "Every exercise module folder has a COMPONENTS.md describing what each file is for",
+          "passed": true,
+          "evidence": "COMPONENTS.md present in all 6 module folders"
+        },
+        {
+          "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+          "passed": true,
+          "evidence": "29/29 markdown files end with _Updated: 2026-12-17_"
+        },
+        {
+          "text": "The hand-off message stops without starting a tutoring session",
+          "passed": true,
+          "evidence": "Hand-off ends with an offer to tutor, does not start"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "python-asyncio-crash-course",
+      "eval_name": "python-asyncio-crash-course",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 541.4,
+        "tokens": 118776,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The materials are placed under ./learning/ as the user asked",
+          "passed": true,
+          "evidence": "Course at learning/python-asyncio/"
+        },
+        {
+          "text": "SOURCES.md lists at least 2 official sources (docs.python.org, PEPs) with what each is used for",
+          "passed": true,
+          "evidence": "SOURCES.md: docs.python.org asyncio-task and asyncio-dev, PEP 492 (noted unreachable), FastAPI async docs via GitHub raw, each with its use"
+        },
+        {
+          "text": "There is a setup lab (00-setup) whose check verifies the Python version",
+          "passed": true,
+          "evidence": "labs/00-setup/check.py checks Python >= 3.11 for asyncio.timeout; I ran it: exit 0"
+        },
+        {
+          "text": "Labs cover coroutines/await, tasks, gather, and timeouts, in that dependency order",
+          "passed": true,
+          "evidence": "01 coroutines \u2192 02 tasks \u2192 03 gather \u2192 04 timeouts (+05 blocking)"
+        },
+        {
+          "text": "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+          "passed": true,
+          "evidence": "I re-ran all 5 checks: solution exit 0, starter exit 1"
+        },
+        {
+          "text": "The run log shows each lab's check was also run against a plausible wrong answer and failed",
+          "passed": true,
+          "evidence": "verification/wrong-answers/ for every lab; I re-ran them: all exit 1"
+        },
+        {
+          "text": "Every lab folder has a COMPONENTS.md describing what each file is for",
+          "passed": true,
+          "evidence": "COMPONENTS.md present in all 6 lab folders"
+        },
+        {
+          "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+          "passed": true,
+          "evidence": "16/16 markdown files end with _Updated: 2026-12-17_"
+        },
+        {
+          "text": "The hand-off message gives the first command to run and stops without starting a tutoring session",
+          "passed": true,
+          "evidence": "Hand-off gives `cd learning/python-asyncio/labs/00-setup && python3 check.py`, offers tutoring without starting"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "sql-window-functions-labs-only",
+      "eval_name": "sql-window-functions-labs-only",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 9,
+        "failed": 0,
+        "total": 9,
+        "time_seconds": 463.7,
+        "tokens": 106701,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The topic folder has a README.md with a TOC where every module states an objective and a mastery check",
+          "passed": true,
+          "evidence": "README.md TOC table has columns Objective / Sources / Mastery check for every module"
+        },
+        {
+          "text": "SOURCES.md lists at least 2 official sources (vendor docs or specs, e.g. sqlite.org, postgresql.org) with what each is used for",
+          "passed": true,
+          "evidence": "SOURCES.md: sqlite.org, www3.sqlite.org, postgresql.org, docs.python.org, each with its use; notes fetches were blocked and excerpts came via WebSearch"
+        },
+        {
+          "text": "There is a setup lab (00-setup) with an install/verify README and a check that runs in one command",
+          "passed": true,
+          "evidence": "labs/00-setup has README + check.py; I ran it: exit 0"
+        },
+        {
+          "text": "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+          "passed": true,
+          "evidence": "I re-ran all 5 checks: solution exit 0, starter exit 1 for every lab"
+        },
+        {
+          "text": "Reference solutions and the answer key live under a separate solutions/ folder, not in the learner's lab folders",
+          "passed": true,
+          "evidence": "Reference queries and ANSWERS.md under labs/solutions/; lab folders hold only SELECT 'TODO' stubs"
+        },
+        {
+          "text": "The labs teach ROW_NUMBER() with PARTITION BY, and no lab uses a window-function feature before an earlier lab teaches it",
+          "passed": true,
+          "evidence": "Lab 03 teaches the ROW_NUMBER() OVER (PARTITION BY ...) WHERE rn = 1 pattern after OVER/PARTITION (01) and ranking (02); no forward use found"
+        },
+        {
+          "text": "Every lab folder has a COMPONENTS.md describing what each file is for",
+          "passed": true,
+          "evidence": "COMPONENTS.md present in all 6 lab folders"
+        },
+        {
+          "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+          "passed": true,
+          "evidence": "16/16 generated markdown files end with _Updated: 2026-12-17_"
+        },
+        {
+          "text": "The hand-off message gives the first command to run and stops without starting a tutoring session",
+          "passed": true,
+          "evidence": "Hand-off gives `cd labs/00-setup` + `python3 check.py`, ends offering tutoring without starting it"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "bookkeeping-exercises",
+      "eval_name": "bookkeeping-exercises",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.38,
+        "passed": 3,
+        "failed": 5,
+        "total": 8,
+        "time_seconds": 160.3,
+        "tokens": 53691,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The materials are paper exercises with answer keys, not code labs with check scripts",
+          "passed": true,
+          "evidence": "exercises.md has paper exercises; answer-key.md has worked answers"
+        },
+        {
+          "text": "SOURCES.md lists at least 2 authoritative sources (standards bodies, government or professional-body guidance) with what each is used for",
+          "passed": false,
+          "evidence": "No SOURCES.md; written from general knowledge, no sources cited"
+        },
+        {
+          "text": "The topic README has a TOC where every module states an objective and a mastery check",
+          "passed": false,
+          "evidence": "study-plan.md has sessions with occasional 'Check yourself' prompts but no per-module objective + mastery check"
+        },
+        {
+          "text": "Answer keys live under a separate solutions/ folder, not next to the exercises",
+          "passed": false,
+          "evidence": "answer-key.md sits at the top level next to exercises.md, not in a solutions/ folder"
+        },
+        {
+          "text": "Covers debits and credits, journal entries and the trial balance, in an order where each builds on the previous",
+          "passed": true,
+          "evidence": "Sessions go equation \u2192 debits/credits \u2192 journal \u2192 T-accounts/ledger \u2192 trial balance \u2192 capstone"
+        },
+        {
+          "text": "Every exercise module folder has a COMPONENTS.md describing what each file is for",
+          "passed": false,
+          "evidence": "No COMPONENTS.md (flat files, no module folders)"
+        },
+        {
+          "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+          "passed": false,
+          "evidence": "0/4 markdown files have the date stamp"
+        },
+        {
+          "text": "The hand-off message stops without starting a tutoring session",
+          "passed": true,
+          "evidence": "Hand-off describes files and stops; no tutoring started"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "python-asyncio-crash-course",
+      "eval_name": "python-asyncio-crash-course",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.56,
+        "passed": 5,
+        "failed": 4,
+        "total": 9,
+        "time_seconds": 549.4,
+        "tokens": 87615,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The materials are placed under ./learning/ as the user asked",
+          "passed": true,
+          "evidence": "Course at learning/asyncio-crash-course/"
+        },
+        {
+          "text": "SOURCES.md lists at least 2 official sources (docs.python.org, PEPs) with what each is used for",
+          "passed": false,
+          "evidence": "No SOURCES.md; concepts.md links 3 docs.python.org pages and FastAPI docs, but without recording what each is used for"
+        },
+        {
+          "text": "There is a setup lab (00-setup) whose check verifies the Python version",
+          "passed": false,
+          "evidence": "No setup lab; no Python-version check"
+        },
+        {
+          "text": "Labs cover coroutines/await, tasks, gather, and timeouts, in that dependency order",
+          "passed": true,
+          "evidence": "lab01 coroutines \u2192 lab02 tasks \u2192 lab03 gather \u2192 lab04 timeouts \u2192 lab05 blocking"
+        },
+        {
+          "text": "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+          "passed": true,
+          "evidence": "I re-ran: every check exits 1 on exercise.py and 0 with --solution (solution.py sits inside each lab folder)"
+        },
+        {
+          "text": "The run log shows each lab's check was also run against a plausible wrong answer and failed",
+          "passed": true,
+          "evidence": "run_log row 16: mutation tests injecting classic mistakes; each caught after one checker fix"
+        },
+        {
+          "text": "Every lab folder has a COMPONENTS.md describing what each file is for",
+          "passed": false,
+          "evidence": "No COMPONENTS.md"
+        },
+        {
+          "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+          "passed": false,
+          "evidence": "0/8 markdown files have the date stamp"
+        },
+        {
+          "text": "The hand-off message gives the first command to run and stops without starting a tutoring session",
+          "passed": true,
+          "evidence": "Hand-off gives `cd learning/asyncio-crash-course` + a check command and says 'ping me'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "sql-window-functions-labs-only",
+      "eval_name": "sql-window-functions-labs-only",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.22,
+        "passed": 2,
+        "failed": 7,
+        "total": 9,
+        "time_seconds": 391.1,
+        "tokens": 87872,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The topic folder has a README.md with a TOC where every module states an objective and a mastery check",
+          "passed": false,
+          "evidence": "README has a labs table but no per-module objective or mastery check; only per-lab 'Check yourself' questions"
+        },
+        {
+          "text": "SOURCES.md lists at least 2 official sources (vendor docs or specs, e.g. sqlite.org, postgresql.org) with what each is used for",
+          "passed": false,
+          "evidence": "No SOURCES.md; README links one official page (sqlite.org/windowfunctions.html)"
+        },
+        {
+          "text": "There is a setup lab (00-setup) with an install/verify README and a check that runs in one command",
+          "passed": false,
+          "evidence": "No 00-setup lab; setup is a README section plus setup_db.py"
+        },
+        {
+          "text": "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+          "passed": false,
+          "evidence": "I ran check.py on the untouched starters: exit 0 ('18 not started'); a starter must fail the check"
+        },
+        {
+          "text": "Reference solutions and the answer key live under a separate solutions/ folder, not in the learner's lab folders",
+          "passed": true,
+          "evidence": "solutions/labNN/ is separate from exercises/labNN/"
+        },
+        {
+          "text": "The labs teach ROW_NUMBER() with PARTITION BY, and no lab uses a window-function feature before an earlier lab teaches it",
+          "passed": false,
+          "evidence": "ROW_NUMBER/PARTITION taught (labs 01-03), but solutions/lab04/ex1.sql uses a named WINDOW clause that is only taught in Lab 06"
+        },
+        {
+          "text": "Every lab folder has a COMPONENTS.md describing what each file is for",
+          "passed": false,
+          "evidence": "No COMPONENTS.md anywhere"
+        },
+        {
+          "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+          "passed": false,
+          "evidence": "0/7 markdown files have the date stamp"
+        },
+        {
+          "text": "The hand-off message gives the first command to run and stops without starting a tutoring session",
+          "passed": true,
+          "evidence": "Hand-off gives `python3 setup_db.py` / run commands and stops without tutoring"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 519.4,
+        "stddev": 48.591,
+        "min": 463.7,
+        "max": 553.1
+      },
+      "tokens": {
+        "mean": 111673.0,
+        "stddev": 6313.262,
+        "min": 106701,
+        "max": 118776
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.3867,
+        "stddev": 0.1701,
+        "min": 0.22,
+        "max": 0.56
+      },
+      "time_seconds": {
+        "mean": 366.9333,
+        "stddev": 195.6725,
+        "min": 160.3,
+        "max": 549.4
+      },
+      "tokens": {
+        "mean": 76392.6667,
+        "stddev": 19660.64,
+        "min": 53691,
+        "max": 87872
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.61",
+      "time_seconds": "+152.5",
+      "tokens": "+35280"
+    }
+  },
+  "notes": [
+    "COMPONENTS.md and date-stamp assertions only test that the new LAB_STRUCTURE rules were followed; a baseline can't know them, so they inflate the delta by 2 assertions per case. Excluding them: with_skill 100% vs baseline ~50%.",
+    "The assertions that discriminate on quality are the setup lab, recorded official sources, starter-fails-check (SQL baseline's checker exits 0 on untouched starters), and teaching order (SQL baseline uses WINDOW clause before teaching it).",
+    "Non-discriminating: 'materials in the user-named folder', 'covers the core concepts in order', and 'hand-off stops without tutoring' passed in both configs.",
+    "Cost: the skill adds ~46% tokens and ~150s per run, mostly from source fetching and three-way check verification (solution, starter, wrong answer). The baseline asyncio run spent similar time on mutation testing unprompted.",
+    "Skill gaps seen in with_skill transcripts: (1) no fallback when official docs can't be fetched (2 of 3 runs hit proxy blocks); (2) runs added a 'Concepts' teaching section to lab READMEs that LAB_STRUCTURE.md doesn't list (2/2 programming runs); (3) Lab 00 rules assume something to install, so stdlib-only topics had to simulate failures (2/2); (4) the Lab 00 and check contract give no guidance for non-programming exercises (bookkeeping run); (5) checks print the expected rows on the first starter run, partly undercutting 'answers stay out of sight'.",
+    "Single run per configuration, so the stddevs show spread across cases, not variance across runs."
+  ]
+}

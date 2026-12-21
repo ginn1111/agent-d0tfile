@@ -1,0 +1,55 @@
+{
+  "expectations": [
+    {
+      "text": "The topic folder has a README.md with a TOC where every module states an objective and a mastery check",
+      "passed": true,
+      "evidence": "README.md TOC table has columns Objective / Sources / Mastery check for every module"
+    },
+    {
+      "text": "SOURCES.md lists at least 2 official sources (vendor docs or specs, e.g. sqlite.org, postgresql.org) with what each is used for",
+      "passed": true,
+      "evidence": "SOURCES.md: sqlite.org, www3.sqlite.org, postgresql.org, docs.python.org, each with its use; notes fetches were blocked and excerpts came via WebSearch"
+    },
+    {
+      "text": "There is a setup lab (00-setup) with an install/verify README and a check that runs in one command",
+      "passed": true,
+      "evidence": "labs/00-setup has README + check.py; I ran it: exit 0"
+    },
+    {
+      "text": "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+      "passed": true,
+      "evidence": "I re-ran all 5 checks: solution exit 0, starter exit 1 for every lab"
+    },
+    {
+      "text": "Reference solutions and the answer key live under a separate solutions/ folder, not in the learner's lab folders",
+      "passed": true,
+      "evidence": "Reference queries and ANSWERS.md under labs/solutions/; lab folders hold only SELECT 'TODO' stubs"
+    },
+    {
+      "text": "The labs teach ROW_NUMBER() with PARTITION BY, and no lab uses a window-function feature before an earlier lab teaches it",
+      "passed": true,
+      "evidence": "Lab 03 teaches the ROW_NUMBER() OVER (PARTITION BY ...) WHERE rn = 1 pattern after OVER/PARTITION (01) and ranking (02); no forward use found"
+    },
+    {
+      "text": "Every lab folder has a COMPONENTS.md describing what each file is for",
+      "passed": true,
+      "evidence": "COMPONENTS.md present in all 6 lab folders"
+    },
+    {
+      "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+      "passed": true,
+      "evidence": "16/16 generated markdown files end with _Updated: 2026-12-17_"
+    },
+    {
+      "text": "The hand-off message gives the first command to run and stops without starting a tutoring session",
+      "passed": true,
+      "evidence": "Hand-off gives `cd labs/00-setup` + `python3 check.py`, ends offering tutoring without starting it"
+    }
+  ],
+  "summary": {
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "pass_rate": 1.0
+  }
+}

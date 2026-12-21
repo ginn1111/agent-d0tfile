@@ -1,0 +1,55 @@
+{
+  "expectations": [
+    {
+      "text": "The topic folder has a README.md with a TOC where every module states an objective and a mastery check",
+      "passed": false,
+      "evidence": "README has a labs table but no per-module objective or mastery check; only per-lab 'Check yourself' questions"
+    },
+    {
+      "text": "SOURCES.md lists at least 2 official sources (vendor docs or specs, e.g. sqlite.org, postgresql.org) with what each is used for",
+      "passed": false,
+      "evidence": "No SOURCES.md; README links one official page (sqlite.org/windowfunctions.html)"
+    },
+    {
+      "text": "There is a setup lab (00-setup) with an install/verify README and a check that runs in one command",
+      "passed": false,
+      "evidence": "No 00-setup lab; setup is a README section plus setup_db.py"
+    },
+    {
+      "text": "Every lab from 01 on has a check script that exits 0 against the reference solution and non-zero against the untouched starter",
+      "passed": false,
+      "evidence": "I ran check.py on the untouched starters: exit 0 ('18 not started'); a starter must fail the check"
+    },
+    {
+      "text": "Reference solutions and the answer key live under a separate solutions/ folder, not in the learner's lab folders",
+      "passed": true,
+      "evidence": "solutions/labNN/ is separate from exercises/labNN/"
+    },
+    {
+      "text": "The labs teach ROW_NUMBER() with PARTITION BY, and no lab uses a window-function feature before an earlier lab teaches it",
+      "passed": false,
+      "evidence": "ROW_NUMBER/PARTITION taught (labs 01-03), but solutions/lab04/ex1.sql uses a named WINDOW clause that is only taught in Lab 06"
+    },
+    {
+      "text": "Every lab folder has a COMPONENTS.md describing what each file is for",
+      "passed": false,
+      "evidence": "No COMPONENTS.md anywhere"
+    },
+    {
+      "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+      "passed": false,
+      "evidence": "0/7 markdown files have the date stamp"
+    },
+    {
+      "text": "The hand-off message gives the first command to run and stops without starting a tutoring session",
+      "passed": true,
+      "evidence": "Hand-off gives `python3 setup_db.py` / run commands and stops without tutoring"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 7,
+    "total": 9,
+    "pass_rate": 0.22
+  }
+}

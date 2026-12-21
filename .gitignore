@@ -13,3 +13,9 @@ __pycache__
 
 # Generated make caches (may hold tokens)
 .make/
+
+# Eval sandbox repos
+skills/*-workspace/**/outputs/repo/
+
+# Throwaway local scripts
+.scripting/

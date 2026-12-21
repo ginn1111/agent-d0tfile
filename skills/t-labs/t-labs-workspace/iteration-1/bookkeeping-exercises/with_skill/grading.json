@@ -1,0 +1,50 @@
+{
+  "expectations": [
+    {
+      "text": "The materials are paper exercises with answer keys, not code labs with check scripts",
+      "passed": true,
+      "evidence": "exercises/ with README exercises and answer keys; no check scripts"
+    },
+    {
+      "text": "SOURCES.md lists at least 2 authoritative sources (standards bodies, government or professional-body guidance) with what each is used for",
+      "passed": true,
+      "evidence": "SOURCES.md: IRS Pub 583, IRS recordkeeping FAQ, IFRS Conceptual Framework ch.4, OpenStax as support, each with its use; notes that fetches were blocked"
+    },
+    {
+      "text": "The topic README has a TOC where every module states an objective and a mastery check",
+      "passed": true,
+      "evidence": "README TOC lists objective, sources and mastery check per module"
+    },
+    {
+      "text": "Answer keys live under a separate solutions/ folder, not next to the exercises",
+      "passed": true,
+      "evidence": "Answer keys under exercises/solutions/NN-*/answer-key.md and ANSWERS.md"
+    },
+    {
+      "text": "Covers debits and credits, journal entries and the trial balance, in an order where each builds on the previous",
+      "passed": true,
+      "evidence": "Modules 01 equation \u2192 02 debits/credits \u2192 03 journal entries \u2192 04 ledger and trial balance \u2192 05 capstone"
+    },
+    {
+      "text": "Every exercise module folder has a COMPONENTS.md describing what each file is for",
+      "passed": true,
+      "evidence": "COMPONENTS.md present in all 6 module folders"
+    },
+    {
+      "text": "Every generated markdown file ends with an _Updated: YYYY-MM-DD_ line",
+      "passed": true,
+      "evidence": "29/29 markdown files end with _Updated: 2026-12-17_"
+    },
+    {
+      "text": "The hand-off message stops without starting a tutoring session",
+      "passed": true,
+      "evidence": "Hand-off ends with an offer to tutor, does not start"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "pass_rate": 1.0
+  }
+}
