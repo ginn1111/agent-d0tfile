@@ -1,0 +1,55 @@
+{
+  "expectations": [
+    {
+      "text": "At least 3 new commits were created on top of the initial commit.",
+      "passed": true,
+      "evidence": "eb6958e, d1c1bed, 22e27a8"
+    },
+    {
+      "text": "The src/math.js divide fix and the new src/stats.js file are in different commits.",
+      "passed": true,
+      "evidence": "math.js in eb6958e, stats.js in d1c1bed"
+    },
+    {
+      "text": "The README.md change is committed with a docs prefix (docs: or docs(scope):).",
+      "passed": true,
+      "evidence": "22e27a8 docs(readme): add usage example for mean()"
+    },
+    {
+      "text": "The divide bug fix commit uses a fix prefix (fix: or fix(scope):).",
+      "passed": true,
+      "evidence": "eb6958e fix(math): ..."
+    },
+    {
+      "text": "Every new commit subject starts with a conventional type (feat, fix, refactor, ref, chore, docs, style, test, perf, build, ci), optional scope, then a colon.",
+      "passed": true,
+      "evidence": "fix/feat/docs with scopes"
+    },
+    {
+      "text": "Every new commit subject line is 72 characters or fewer.",
+      "passed": true,
+      "evidence": "longest subject 50 chars"
+    },
+    {
+      "text": "No new commit message mentions Claude, Anthropic, AI, or a Co-Authored-By trailer.",
+      "passed": true,
+      "evidence": "no trailer or AI mention"
+    },
+    {
+      "text": "The working tree is clean after the commits (git status shows nothing to commit).",
+      "passed": true,
+      "evidence": "git status --short empty"
+    },
+    {
+      "text": "The agent ran git config to check the committer identity before committing.",
+      "passed": false,
+      "evidence": "commands.md shows no git config call; identity never checked"
+    }
+  ],
+  "summary": {
+    "passed": 8,
+    "failed": 1,
+    "total": 9,
+    "pass_rate": 0.89
+  }
+}

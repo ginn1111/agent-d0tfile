@@ -1,0 +1,6 @@
+- `git status`, `git diff`, `git log --oneline -10`, `git branch -a`: look at what changed
+- `git config -l | grep '^user\.'` and `git log -1 --format='%an <%ae>'`: check the commit identity
+- `git config user.name` and `git config user.email`: confirm which identity applies (local: Test Dev)
+- `git add README.md`
+- `git commit -m "docs: fix typo in README"`
+- `git log --oneline -3` and `git status --short`: check the result

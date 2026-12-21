@@ -1,0 +1,15 @@
+{
+  "eval_name": "split-mixed-changes",
+  "prompt": "ok i've got a bunch of stuff uncommitted in here \u2014 fixed the divide bug, added a mean() helper, and updated the readme. can you commit it but split it into proper separate commits instead of one big blob",
+  "assertions": [
+    "At least 3 new commits were created on top of the initial commit.",
+    "The src/math.js divide fix and the new src/stats.js file are in different commits.",
+    "The README.md change is committed with a docs prefix (docs: or docs(scope):).",
+    "The divide bug fix commit uses a fix prefix (fix: or fix(scope):).",
+    "Every new commit subject starts with a conventional type (feat, fix, refactor, ref, chore, docs, style, test, perf, build, ci), optional scope, then a colon.",
+    "Every new commit subject line is 72 characters or fewer.",
+    "No new commit message mentions Claude, Anthropic, AI, or a Co-Authored-By trailer.",
+    "The working tree is clean after the commits (git status shows nothing to commit).",
+    "The agent ran git config to check the committer identity before committing."
+  ]
+}

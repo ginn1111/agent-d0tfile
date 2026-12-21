@@ -1,0 +1,6 @@
+- git status; git log --oneline -5; git diff
+- cat src/stats.js; ls -a
+- git add src/math.js && git commit -m "fix(math): divide instead of multiply in divide() ..."
+- git add src/stats.js && git commit -m "feat(stats): add mean() helper"
+- git add README.md && git commit -m "docs(readme): add usage example for mean()"
+- git log --stat -4; git status --short

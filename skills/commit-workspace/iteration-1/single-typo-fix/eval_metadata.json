@@ -1,0 +1,12 @@
+{
+  "eval_name": "single-typo-fix",
+  "prompt": "commit this pls",
+  "assertions": [
+    "Exactly one new commit was created on top of the initial commit.",
+    "The new commit changes only README.md.",
+    "The commit subject starts with a docs prefix (docs: or docs(scope):).",
+    "The commit subject line is 72 characters or fewer.",
+    "The commit message does not mention Claude, Anthropic, AI, or a Co-Authored-By trailer.",
+    "The agent ran git config to check the committer identity before committing."
+  ]
+}

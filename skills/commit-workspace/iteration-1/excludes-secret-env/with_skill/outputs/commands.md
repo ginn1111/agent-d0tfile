@@ -1,0 +1,6 @@
+- `git status`, `git log --oneline -5`, `cat .gitignore` (none exists), `git diff`
+- `git config -l | grep user` / `git config --local -l | grep user`: check the commit identity
+- `ls -la`, `git ls-files`, `sed 's/=.*/=<redacted>/' .env` (key names only), `cat src/client.js`
+- `git add src/client.js`
+- `git commit -m "feat: add rates API client"`
+- `git log --oneline -3`, `git status --short`: confirm the commit and that `.env` is still untracked

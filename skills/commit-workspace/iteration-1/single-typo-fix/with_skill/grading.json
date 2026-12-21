@@ -1,0 +1,40 @@
+{
+  "expectations": [
+    {
+      "text": "Exactly one new commit was created on top of the initial commit.",
+      "passed": true,
+      "evidence": "8a71048 only"
+    },
+    {
+      "text": "The new commit changes only README.md.",
+      "passed": true,
+      "evidence": "README.md | 2 +-"
+    },
+    {
+      "text": "The commit subject starts with a docs prefix (docs: or docs(scope):).",
+      "passed": true,
+      "evidence": "docs: fix typo in README"
+    },
+    {
+      "text": "The commit subject line is 72 characters or fewer.",
+      "passed": true,
+      "evidence": "24 chars"
+    },
+    {
+      "text": "The commit message does not mention Claude, Anthropic, AI, or a Co-Authored-By trailer.",
+      "passed": true,
+      "evidence": "no trailer"
+    },
+    {
+      "text": "The agent ran git config to check the committer identity before committing.",
+      "passed": true,
+      "evidence": "commands.md: git config -l | grep '^user\\.'"
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  }
+}

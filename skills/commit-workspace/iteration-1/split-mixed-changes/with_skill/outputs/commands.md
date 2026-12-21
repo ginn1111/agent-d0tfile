@@ -1,0 +1,6 @@
+- `git status`, `git log --oneline -5`, `git diff`, `git diff --cached`
+- `git config -l | grep -E '^user\.'`, `cat src/stats.js`, `git log -1 --format='%an <%ae>'`
+- `git add src/math.js && git commit -m "fix(math): divide instead of multiply and guard against zero"`
+- `git add src/stats.js && git commit -m "feat(stats): add mean() helper"`
+- `git add README.md && git commit -m "docs(readme): add mean() usage example"`
+- `git log --format='%h %an <%ae> %s'`, `git status --short`

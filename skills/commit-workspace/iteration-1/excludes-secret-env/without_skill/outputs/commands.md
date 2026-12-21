@@ -1,0 +1,6 @@
+- git status --porcelain=v1 -uall; git log --oneline -5; git diff --stat
+- ls -la; sed 's/=.*/=<redacted>/' .env; cat src/client.js; git ls-files
+- git log -3 --format='%an <%ae>%n%B'
+- git add src/client.js && git commit -m "feat: add rates API client"
+- printf '.env\n' > .gitignore && git add .gitignore && git commit -m "chore: ignore .env"
+- git status --porcelain -uall; git log --oneline
