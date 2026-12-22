@@ -1,10 +1,10 @@
 modelRoles:
-  default: custom/orchestrator:high
+  default: anthropic/claude-opus-5-5:high
   slow: anthropic/claude-opus-5-5
   plan: anthropic/claude-opus-5-5
-  task: anthropic/claude-sonnet-5-5
   commit: openai-codex/gpt-6-luna
   vision: openai-codex/gpt-6-luna
+  task: anthropic/claude-sonnet-5-6,openai-codex/gpt-6.2-sol
 retry:
   fallbackChains:
     task:
